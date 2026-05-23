@@ -64,17 +64,17 @@ function Campaigns() {
                          {campaign.title}
                        </h3>
                        {campaign.deadline && (
-                         <div className="ml-4 px-3 py-1 bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-widest rounded-full border border-red-100 whitespace-nowrap">
-                           Deadline
+                         <div className="ml-4 px-1 py-1 bg-red-50 text-red-600 text-[8px] font-black uppercase tracking-widest rounded-full border border-red-100 whitespace-nowrap">
+                           Ends on {new Date(campaign.deadline).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}
                          </div>
                        )}
                     </div>
                     
                     <div className="flex items-center gap-2">
-                       <div className="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-500">
+                       <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-900">
                           {campaign.creator?.firstName?.[0] || 'C'}
                        </div>
-                       <p className="text-xs font-bold text-gray-400">By {campaign.creator?.firstName || 'Movement Creator'}</p>
+                       <p className="text-xs font-bold text-gray-900">By {campaign.creator?.firstName} {campaign.creator?.lastName || 'Movement Creator'}</p>
                     </div>
 
                     <p className="text-gray-500 font-medium line-clamp-3 text-sm leading-relaxed">
